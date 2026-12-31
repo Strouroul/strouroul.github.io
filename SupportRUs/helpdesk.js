@@ -1,45 +1,19 @@
 
 
 
-let zammad_check_counter=0;
+ 
+  
 
 
 
-let agents_online_check_interval=30; //seconds
 
-let agent_button_show=false;
-
-let agent_button_last_status=false;
-
-let agent_check_timer=null;
-
-let agent_toast_alerted=false;
-
-
-    function refresh_tooltips(){
-    // Initialize tooltips
-    /* var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-         return new bootstrap.Tooltip(tooltipTriggerEl)
-     })*/
-
-    document.addEventListener("DOMContentLoaded", () => {
-        $('[data-bs-toggle="tooltip"]').tooltip();
-    })
-
-    /*
-     $(document).ready(function(){
-
-    });*/
-
-}
-
-function show_toast_msg(my_status,my_msg){
+/*
+function show_toast_msg(my_status,my_msg,msg_duration=3000){
 
 
     let this_toast_obj={
         text: my_msg,
-        duration: 3000,
+        duration: msg_duration,
         //  destination: "https://github.com/apvarun/toastify-js",
         //   newWindow: true,
         close: true,
@@ -52,7 +26,7 @@ function show_toast_msg(my_status,my_msg){
         },
         //  onClick: function(){} // Callback after click
     };
-
+/*
     if(my_status==='success'){
         //
         this_toast_obj.style.background=  "linear-gradient(to right, #29692e, #17bf25)";
@@ -60,8 +34,49 @@ function show_toast_msg(my_status,my_msg){
     else if(my_status==='error'){
         this_toast_obj.style.background=  "linear-gradient(to right, #7d2934, #db122c)";
     }
+    else if (my_status === 'warning') {
+        this_toast_obj.style.background = "linear-gradient(to right, #b7791f, #f6ad25)";
+    }
+    else if (my_status === 'info') {
+        this_toast_obj.style.background = "linear-gradient(to right, #1e5799, #2989d8)";
+    }
+    else if (my_status === 'primary') {
+        this_toast_obj.style.background = "linear-gradient(to right, #3730a3, #6366f1)";
+    }
+    else if (my_status === 'secondary') {
+        this_toast_obj.style.background = "linear-gradient(to right, #495057, #6c757d)";
+    }
+    else if (my_status === 'dark') {
+        this_toast_obj.style.background = "linear-gradient(to right, #212529, #495057)";
+    }
+    else if (my_status === 'light') {
+        this_toast_obj.style.background = "linear-gradient(to right, #dee2e6, #f8f9fa)";
+        this_toast_obj.style.color = "#212529";
+    }* /
+
+        switch (my_status) {
+            case 'success':
+            case 'error':
+            case 'warning':
+            case 'info':
+            case 'primary':
+            case 'secondary':
+            case 'dark':
+            case 'light':
+                this_toast_obj.style.background = toast_styles[my_status].background;
+                if (toast_styles[my_status].color) {
+                    this_toast_obj.style.color = toast_styles[my_status].color;
+                }
+                break;
+
+            default:
+                this_toast_obj.style.background = toast_styles.info.background;
+                break;
+        }
     Toastify(this_toast_obj).showToast();
-}
+}*/
+
+
 
 function check_zammad_chat(){
     const chat_window =document.querySelector('.zammad-chat')
@@ -124,7 +139,7 @@ async function check_helpdesk_agent_status() {
   }*/
                 {
                     "event": event_name,
-                    "data": {"session_id": null, "url": "https://supportrus.ishopper.info/", "chat_id": 2}
+                    "data": {"session_id": null, "url": "https://supportrus.ishopper.info/", "chat_id": 3}
                 }
             ;
 
@@ -363,15 +378,168 @@ function check_status_now_live(){
                data-bs-placement="bottom" title="Speak to an agent"
                data-icon="material-symbols:online-prediction-rounded" width="24" height="24"  style="color: #56c162"></i>
 Chat with an Agent</a>`;
-                } )
-            setTimeout(function(){
+                } );
+
+
+/*
+            setTimeout(async function(){
                 if(!agent_toast_alerted){
-                    show_toast_msg('success','Agents Online Found')
+                    
+                    let my_alerts=[];
+                    
+                    let firstMsg='Chat Agents Online Found';
+                    try{
+                        if(eval(during_shift!=null&&during_shift===true)){
+                                firstMsg=firstMsg+` , ${during_shift===true?
+                                   // 'Yes ('+
+                                    get_helpdesk_schedule_text()
+                                  //  +   ")"
+                                    :
+                                    "No"
+                                }`
+                        }
+
+                         show_toast_msg('success',firstMsg,20000);
+                    }
+                    catch(err_frstMsg){
+                            console.error(`err_frstMsg : `,err_frstMsg);
+                             show_toast_msg('error',firstMsg,5000);
+                    }
+                    
+                    // my_alerts.push(firstMsg);
+                    
+                    const vici_data = await fetchViciOnlineAgents();
+
+                    console.log('Any agents online:', vici_data.online);
+                    console.log('Online agent count:', vici_data.count);
+
+                    if(vici_data.hasOwnProperty('agents')){
+                        if(vici_data.agents.length>0){
+                              my_alerts.push('Phone Agents Found:');
+                            vici_data.agents.forEach(agent => {
+
+                            // console.log('Username:', agent.user);
+                            // console.log('Name:', agent.full_name);
+                            //  console.log('Status:', agent.status);
+                            // console.log('Campaign:', agent.campaign_id);
+                            // console.log('Extension:', agent.extension);
+
+                                my_alerts.push('Agent Name:'+agent.full_name+' , Campaign:'+agent.campaign_id )
+                            });
+                        }else{
+                            setTimeout(function(){
+                                    show_toast_msg('primary',calls_directly_answered_text,5000);
+                                    setTimeout(function(){
+                                            show_toast_msg('info','You can also leave a message or use the IVR',5000);
+                                    },2000);
+                            },2000);
+                        }
+                      
+                    }
+                    
+                    if(my_alerts.length>0){
+                         show_toast_msg('success',my_alerts.join('\n'),5000);
+                    }
+                   
                     agent_toast_alerted=true;
                 }
 
 
-            },3000)
+            },3000)*/
+
+                          let show_alerts_toasts=true;
+            const intro_alerted_until = Number(localStorage.getItem('intro_alerted_already'));
+            if (intro_alerted_until && intro_alerted_until > Date.now()) {
+                    show_alerts_toasts = false;
+                } else {
+                    localStorage.removeItem('intro_alerted_already');
+                }
+
+            if(show_alerts_toasts){
+
+                  setTimeout(async function () {
+              
+             //   if (!agent_toast_alerted) {
+                      let firstMsg='Chat Agents Online Found';
+                      
+                  // show_toast_msg('success', firstMsg); //
+                    show_first_toast_msg(firstMsg);
+                   // agent_toast_alerted = true;
+
+                        const vici_data = await fetchViciOnlineAgents();
+
+                    console.log('Any agents online:', vici_data.online);
+                    console.log('Online agent count:', vici_data.count);
+
+                    if(vici_data.hasOwnProperty('agents')){
+                        if(vici_data.agents.length>0){
+                              my_alerts.push('Phone Agents Found:');
+                            vici_data.agents.forEach(agent => {
+
+                            // console.log('Username:', agent.user);
+                            // console.log('Name:', agent.full_name);
+                            //  console.log('Status:', agent.status);
+                            // console.log('Campaign:', agent.campaign_id);
+                            // console.log('Extension:', agent.extension);
+
+                                my_alerts.push('Agent Name:'+agent.full_name+' , Campaign:'+agent.campaign_id )
+                            });
+                               show_toast_msg('success',my_alerts.join('\n'),5000);
+                        }else{
+                            setTimeout(function(){
+                                    show_toast_msg('primary',calls_directly_answered_text,5000);
+                                    setTimeout(function(){
+
+                                            show_toast_msg('info',leave_message_ivr_text,5000);
+
+                                             localStorage.setItem(
+                                                'intro_alerted_already',
+                                                Date.now() + (
+                                                    (intro_toast_alerts_json.days * 24 * 60 * 60 * 1000) +
+                                                    (intro_toast_alerts_json.hrs * 60 * 60 * 1000) +
+                                                    (intro_toast_alerts_json.mins * 60 * 1000) +
+                                                    (intro_toast_alerts_json.secs * 1000)
+                                                )
+                                            );
+                                    },1000);
+                            },200);
+                        }
+                      
+                    }
+                    
+                 //
+              //      agent_toast_alerted=true;
+              //  }
+
+
+                 }, 3000)
+
+            }else{
+                      const vici_data = await fetchViciOnlineAgents();
+
+                    console.log('Any agents online:', vici_data.online);
+                    console.log('Online agent count:', vici_data.count);
+
+                    if(vici_data.hasOwnProperty('agents')){
+                        if(vici_data.agents.length>0){
+                              my_alerts.push('Phone Agents Found:');
+                            vici_data.agents.forEach(agent => {
+
+                            // console.log('Username:', agent.user);
+                            // console.log('Name:', agent.full_name);
+                            //  console.log('Status:', agent.status);
+                            // console.log('Campaign:', agent.campaign_id);
+                            // console.log('Extension:', agent.extension);
+
+                                my_alerts.push('Agent Name:'+agent.full_name+' , Campaign:'+agent.campaign_id )
+                            });
+                               show_toast_msg('success',my_alerts.join('\n'),5000);
+                        }
+                    }
+            }
+
+
+
         }
 
 
@@ -391,11 +559,53 @@ Chat with an Agent</a>`;
     })()
 }
 
+async function fetchViciOnlineAgents() {
 
+    try {
+
+        const response = await fetch(
+            '/voip/vici_online_agents.pl?dialer=supportrus',
+            {
+                method: 'GET',
+                credentials: 'same-origin',
+                cache: 'no-store',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        console.log('VICI ONLINE AGENTS:', data);
+
+        if (!data.success) {
+            throw new Error(data.error || 'Failed to retrieve ViciDial agents');
+        }
+
+        return data;
+
+    } catch (error) {
+
+        console.error('fetchViciOnlineAgents ERROR:', error);
+
+        return {
+            success: false,
+            online: false,
+            count: 0,
+            agents: [],
+            error: error.message
+        };
+    }
+}
 
 ///////////////////////////////////////////////////////////////////////////////
 
-
+/*
 async function load_HelpDesk_JS() {
     let url='https://helpdesk.ishopper.info/assets/chat/chat-no-jquery.min.js';
     return new Promise((resolve, reject) => {
@@ -410,20 +620,87 @@ async function load_HelpDesk_JS() {
     });
 }
 
+function auto_load_helpdesk(){
+
+        
+        if(window.ZammadChat){
+            console.debug(`load_HelpDesk : loaded already` );
+            start_helpDesk_HOOK();
+        }
+        else{
+
+            load_HelpDesk_JS().then(load_HelpDesk=>{
+                console.debug(`load_HelpDesk : `,load_HelpDesk);
+                start_helpDesk_HOOK();
+
+            }).catch(err_HELPDESK=>{
+                console.debug(`err_HELPDESK : `,err_HELPDESK);
+                show_toast_msg('error','Error Loading Helpdesk Chat ?')
+            });
+        }
+
+        
+
+}
+*/
+
+
+function auto_load_helpdesk() {
+
+    if (window.ZammadChat) {
+        console.debug(`load_HelpDesk : loaded already`);
+        start_helpDesk_HOOK();
+        return;
+    }
+
+    load_HelpDesk_JS().then(load_HelpDesk => {
+
+        console.debug(`load_HelpDesk : `, load_HelpDesk);
+        start_helpDesk_HOOK();
+
+    }).catch(err_HELPDESK => {
+
+        console.debug(`err_HELPDESK : `, err_HELPDESK);
+        show_toast_msg('error', 'Error Loading Helpdesk Chat ?');
+
+    });
+
+}
+
+
+function getIdByName(data, name) {
+    let this_return=3; //for Support R US (fallback)
+    for (const id in data) {
+        if (data[id].name === name  ){
+            this_return= parseInt(id);
+            break;
+        }
+    }
+    return this_return; // if not found
+}
+
+
 
 
 function start_helpDesk_HOOK(){
-        let helpDesk_params={
-            title:'<strong>Chat</strong> with an expert !',
-            background: '#3290a8',
+        
+    
+    
+    let temp_ORIG_PARAM=helpDesk_SYSTEM_CONFIG ;
+
+    let helpDesk_params={
             fontSize: '12px',
-            chatId: 2,
+            chatId: this_site_helpdesk_channel?.id||1,
             show: true,
-            host:'https://helpdesk.ishopper.info/ws',
+            //host:'https://helpdesk.ishopper.info/ws',
+             host :"wss://helpdesk.ishopper.info/ws",
             debug:false,
             cssUrl:'https://helpdesk.ishopper.info/assets/chat/chat.css'
         };
-    (function() {
+        helpDesk_params=temp_ORIG_PARAM;
+        helpDesk_params.chatId=this_site_helpdesk_channel.id||1;
+         helpDesk_params.show=true;
+   // (function() {
         try{
             new ZammadChat(helpDesk_params);
 
@@ -529,7 +806,7 @@ function start_helpDesk_HOOK(){
 
 
 
-    })();
+   // })();
 }
 
 
@@ -569,19 +846,328 @@ function refresh_helpdesk_status(){
     }
 }
 
-if(window.ZammadChat){
-    console.debug(`load_HelpDesk : loaded already` );
-    start_helpDesk_HOOK();
+ 
+// can add this anywhere to relocate the button !!    load_rocketchat_helpdesk('right')
+function load_rocketchat_helpdesk(chat_wodget_position = 'left') {
+
+    console.log(`RELOADING ROCKET CHAT: ${chat_wodget_position}`);
+
+    final_load_rocketchat_helpdesk(chat_wodget_position );
 }
-else{
 
-    load_HelpDesk_JS().then(load_HelpDesk=>{
-        console.debug(`load_HelpDesk : `,load_HelpDesk);
-        start_helpDesk_HOOK();
 
-    }).catch(err_HELPDESK=>{
-        console.debug(`err_HELPDESK : `,err_HELPDESK);
-        show_toast_msg('error','Error Loading Helpdesk Chat ?')
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+
+function refresh_www_other_vars() {
+    try {
+        if (eval(page_viciAgentUser_JSON_text === '')) { }
+    }
+    catch (err_Txter) {
+        page_viciAgentUser_JSON_text = '';
+    }
+
+    try {
+        if (eval(Object.keys(page_viciAgentUser_JSON).length > 0)) { }
+    }
+    catch (err_Txter) {
+        page_viciAgentUser_JSON = {}
+    }
+
+    try {
+        if (eval(page_agent_user === '')) { }
+    }
+    catch (err_Txter) {
+        page_agent_user = '';
+    }
+}
+
+
+
+/// start now
+
+
+
+function load_helpdesk_vars(url) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+
+        script.src = url;
+        script.async = true;
+
+        script.onload = () => {
+            console.log('JS loaded:', url);
+            resolve();
+        };
+
+        script.onerror = (error) => {
+            console.error('JS load failed:', url, error);
+            reject(new Error(`Failed to load: ${url}`));
+        };
+
+        document.head.appendChild(script);
     });
 }
+
+
+function load_main_after_load_helpdesk_vars(){
+        
+
+
+    
+
+        try{
+            console.log(`this_HELPDESK_TEAM : ${this_HELPDESK_TEAM}`)
+            this_site_helpdesk_channel.name=this_HELPDESK_TEAM;
+        }
+        catch(err_HELPDESK_TEAM){console.error(`err_HELPDESK_TEAM : `,err_HELPDESK_TEAM)}
+
+
+
+        this_site_helpdesk_channel.id=getIdByName(helpdesk_chat_channels_JSON,this_site_helpdesk_channel.name);
+        console.log(`this_site_helpdesk_channel : `,JSON.stringify( this_site_helpdesk_channel) )
+
+
+
+                
+        observeViciAgentUser(function (data) {
+
+            page_viciAgentUser_JSON_text = data;
+            page_viciAgentUser_JSON = {};
+
+            try {
+                if (data && typeof data === 'string') {
+                    page_viciAgentUser_JSON = JSON.parse(data);
+                } else if (data && typeof data === 'object') {
+                    page_viciAgentUser_JSON = data;
+                }
+            }
+            catch (err_page_viciAgentUser) {
+                page_viciAgentUser_JSON = {};
+            }
+
+            if (!page_viciAgentUser_JSON || typeof page_viciAgentUser_JSON !== 'object') {
+                page_viciAgentUser_JSON = {};
+            }
+
+            page_agent_user =
+                page_viciAgentUser_JSON?.viciAgentUserName ||
+                localStorage.getItem('agent_userName')||
+                readCookie('agent_userName') ||
+                "Agent Found Here";
+
+            console.log('observeViciAgentUser viciAgentUser_JSON:', page_viciAgentUser_JSON);
+
+
+
+
+            const chatURL = new URL(window.location.href);
+
+
+            /*  if (chatURL.searchParams.has('error_login')) {
+                    show_toast_msg('error', chatURL.searchParams.get('error_login'));
+                    chatURL.searchParams.delete('error_login');
+                }
+
+                if (!chatURL.searchParams.has('agent_userName')) {
+
+                    const agentName = String(page_agent_user || '').trim();
+
+                    if (
+                        agentName &&
+                        !['null', 'undefined', 'Agent Found Here',''].includes(agentName)
+                    ) {
+                        chatURL.searchParams.set('agent_userName', agentName);
+                    }
+                }*/
+
+                    
+            // Show and remove error_login
+                if (chatURL.searchParams.has('error_login')) {
+                    show_toast_msg('error', chatURL.searchParams.get('error_login'));
+                    chatURL.searchParams.delete('error_login');
+                }
+
+                // Remove ALL duplicates
+                const paramsToClean = ['agent_userName', 'login_type'];
+
+                paramsToClean.forEach(param => {
+                    const values = chatURL.searchParams.getAll(param);
+
+                    if (values.length > 0) {
+                        chatURL.searchParams.delete(param);
+
+                        // Preserve the first existing value
+                        chatURL.searchParams.set(param, values[0]);
+                    }
+                });
+
+                // Add agent_userName only if missing
+                if (!chatURL.searchParams.has('agent_userName')) {
+                    const agentName = String(page_agent_user || 'No_Name_Found').trim();
+
+                    if (agentName && 
+                        !['null', 'undefined', 'Agent Found Here','No_Name_Found'].includes(agentName)
+                    ) {
+                        chatURL.searchParams.set('agent_userName', agentName);
+                    }
+                }
+
+
+            window.history.replaceState(
+                    window.history.state,
+                    '',
+                    chatURL.toString()
+                );
+
+        });
+        setTimeout(function(){
+                    
+            switch(helpdesk_type){
+
+                case "zammad":
+                    auto_load_helpdesk();
+                break;
+
+                case "rocketchat":
+                    load_rocketchat_helpdesk();
+                break;
+            }
+        },100);
+}
+
+
+(async()=>{
+
+
+    refresh_www_other_vars();
+
+     load_helpdesk_vars('https://www.ishopper.info/SupportRUs/helpdesk_vars.js')
+    .then(() => {console.log('helpdesk_vars loaded successfully');
+
+         load_main_after_load_helpdesk_vars();
+
+
+    })
+    .catch(error => console.error(error));
+
+
+})()
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+
+/*
+
+observeViciAgentUser(function (data) {
+
+   
+  //  page_viciAgentUser_JSON=JSON.parse(data||{});
+
+   
+    page_viciAgentUser_JSON_text=data;
+    //page_viciAgentUser_JSON={};
+    try{
+       page_viciAgentUser_JSON= JSON.parse(data);
+      
+    }
+    catch(err_page_viciAgentUser){
+        //console.error(`err_page_viciAgentUser :`,err_page_viciAgentUser);
+        page_viciAgentUser_JSON=  (data);
+    }
+    page_agent_user=page_viciAgentUser_JSON?.viciAgentUserName||"Agent Found Here";
+  console.log('observeViciAgentUser viciAgentUser_JSON :', page_viciAgentUser_JSON);
+
+
+
+  let this_extra_params={
+   agent_userName: page_agent_user,
+   types:['page_viciAgentUser_JSON_FOUND']
+  };
+
+
+  let to_add_url_username='';
+  if(page_agent_user!==null&&page_agent_user!==''){
+    to_add_url_username=page_agent_user;
+    this_extra_params.agent_userName=page_agent_user;
+    this_extra_params.types.push('observeViciAgentUser')
+  }
+  else{
+      const value = localStorage.getItem('agent_userName');
+      if(value){
+        to_add_url_username=value;
+         this_extra_params.agent_userName=to_add_url_username;
+          this_extra_params.types.push('localStorage_From_Proposal')
+      }
+    //agent_userName
+  }
+
+   const chatURL = new URL(window.location.href);
+
+    chatURL.searchParams.set('agent_userName', page_agent_user);
+    chatURL.searchParams.set('types', this_extra_params.types.join(','));
+  //  chatURL.searchParams.set('department', 'Sales');
+
+    // Update browser URL without reloading
+    window.history.replaceState(
+        window.history.state,
+        '',
+        chatURL.toString()
+    );
+     
+});*/
+
+
+
+
+
+/*
+function load_rocketchat_helpdesk(){
+    console.log(`LOADING ROCKET CHAT INSTEAD !!!`);
+
+
+     (function(w, d, s, u) {
+        w.RocketChat = function(c) { w.RocketChat._.push(c) }; w.RocketChat._ = []; w.RocketChat.url = u;
+        var h = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true; j.src = 'https://teams.ishopper.info/livechat/rocketchat-livechat.min.js?_=201903270000';
+        h.parentNode.insertBefore(j, h);
+    })(window, document, 'script', 'https://teams.ishopper.info/livechat');
+
+
+}
+    */
+
+/*
+function load_rocketchat_helpdesk(chat_wodget_position='left'){
+    console.log(`LOADING ROCKET CHAT INSTEAD !!!`);
+
+    (function(w, d, s, u) {
+        w.RocketChat = function(c) { w.RocketChat._.push(c) };
+        w.RocketChat._ = [];
+        w.RocketChat.url = u;
+
+        var h = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true;
+        j.src = 'https://teams.ishopper.info/livechat/rocketchat-livechat.min.js?_=201903270000';
+        h.parentNode.insertBefore(j, h);
+
+    })(window, document, 'script', 'https://teams.ishopper.info/livechat');
+
+    // Configure Rocket.Chat widget
+    RocketChat(function() {
+        this.setTheme({
+            position: chat_wodget_position
+        });
+    });
+}*/
+
+
+
+
+
+
 
