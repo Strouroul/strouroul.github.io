@@ -16,12 +16,23 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
 
 
     <!-- Metas -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!--#set var="page_title" value="About Haytham Meiz | Innovation Hub & Digital Platform Company" -->
+
+<!--#set var="twitter_title" value="About Haytham Meiz | Innovation Hub & Digital Platform Company" -->
+
+<!--#set var="page_description" value="Learn about Haytham Meiz, founder of iShopper and creator of scalable digital platforms for communication, ride-sharing, media streaming and customer support solutions." -->
+
+<!--#set var="page_keywords" value="Haytham Meiz, about Haytham Meiz, iShopper founder, innovation hub, digital platform company, technology entrepreneur, SaaS platforms, communication platforms, ride sharing technology, media streaming solutions, customer support solutions, platform engineering, software innovation, scalable digital platforms" -->
+
+<!--#set var="page_url" value="https://www.ishopper.info/portifolio/home.html" -->
+
+<!--#include virtual="/codersRus/parts/meta_tags.html" -->
+
+<title>About Haytham Meiz | Innovation Hub & Digital Platform Company</title>
+
+    <!-- Mobile Specific Metas -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="keywords" content="HTML5 Portfolio">
-    <meta name="description" content="Haytham Portfolio">
-    <meta name="author" content="">
+
 
     <!-- Title  -->
     <title>Haytham Meiz</title>
@@ -469,10 +480,17 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
                             </div>
                             <div class="butns "> <!--mt-30-->
                                 <a href="#0" class="inf-butn" data-scroll-nav="4">
-                                    <span>Contact Us</span>
+                                    <span>Contact Us (By Email)</span>
                                 </a>
-                                <a href="https://strouroul.github.io/cv/Haytham_Meiz_CV_IT.pdf" class="inf-butn">
+                               <!--  <a href="https://strouroul.github.io/cv/Haytham_Meiz_CV_IT.pdf" class="inf-butn">
                                     <span>Download CV</span>
+                                </a>-->
+                                 <a href="javascript::void(0)" class="open-zammad-chat inf-butn">
+                                    <span>Chat with us?</span>
+                                </a>
+                                
+                                 <a href="tel:16136160550" class="inf-butn">
+                                    <span>Call Now</span>
                                 </a>
                             </div>
                         </div>
@@ -1656,7 +1674,12 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
                                             <div class="content">
                                                 <div class="amount mb-40">
                                                     <h2 class="main-color">Contact us for our Special</h2>
-                                                    <a href="contact.html"
+                                                   <!--  <a href="contact.html"
+                                                       class="butn butn-md butn-bord radius-30 text-u text-center mt-30">
+                                                        <span>Contact</span>
+                                                    </a>-->
+
+                                                    <a href="/codersRus/contact.shtml"
                                                        class="butn butn-md butn-bord radius-30 text-u text-center mt-30">
                                                         <span>Contact</span>
                                                     </a>
@@ -1687,7 +1710,11 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
                                             <div class="content">
                                                 <div class="amount mb-40">
                                                     <h2 class="main-color">Contact us for our Special</h2>
-                                                    <a href="contact.html"
+                                                    <!--<a href="contact.html"
+                                                       class="butn butn-md butn-bord radius-30 text-u text-center mt-30">
+                                                        <span>Contact</span>
+                                                    </a>-->
+                                                    <a href="/codersRus/contact.shtml"
                                                        class="butn butn-md butn-bord radius-30 text-u text-center mt-30">
                                                         <span>Contact</span>
                                                     </a>
@@ -2128,7 +2155,7 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
 
                             <!-- ==================== Start Contact ==================== -->
 
-                            <div class="contact" id="contact_box_id">
+                            <div class="contact" >
                                 <div class="sec-head mb-80 wow fadeInUp">
                                     <div class="d-inline-block">
                                         <div class="sub-title-icon d-flex align-items-center">
@@ -2136,7 +2163,7 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
                                             <h6>Contact Us</h6>
                                         </div>
                                     </div>
-                                    <h3>Let's make your brand brilliant!</h3>
+                                    <h3 id="contact_box_id">Let's make your brand brilliant!</h3>
                                 </div>
                                 <div class="full-width wow fadeInUp contact-form" data-wow-delay=".5s">
                                     <form  id="contact-form" method="post" action="https://supportrus.ishopper.info/info/contactus">
@@ -2340,8 +2367,10 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
 <!-- ==================== End Footer ==================== -->
 
 
+<script src="https://www.ishopper.info/SupportRUs/proposal/email_landing/page_url_query.js"></script>
+<!--
 <script src="/js/page_url_query.js"></script>
-
+-->
 
 <script src="./js/blogs_testimonials.js"></script>
 
@@ -2888,6 +2917,14 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
 
+<script>
+    //THIS HAS TO BE BEFORE THE HELPDESK JS so it can adjust the domain !!
+
+    let this_HELPDESK_TEAM='iShopper Website';
+
+
+
+</script>
 
 <!--
 <script src="https://helpdesk.ishopper.info/assets/chat/chat-no-jquery.min.js"></script>
@@ -2912,6 +2949,7 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
 <script src="/SupportRUs/helpdesk.js"></script>
 
 
+
 <script>
 
 
@@ -2919,7 +2957,8 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
     document.addEventListener("DOMContentLoaded", function () {
         try{
             if(page_url_params.hasOwnProperty('contact_me_now')){
-                if(page_url_params.contact_me_now===true||page_url_params.contact_me_now==="true"){
+                if(page_url_params.hasOwnProperty('contact_me_now')||page_url_params.contact_me_now===""
+                ||page_url_params.contact_me_now===true||page_url_params.contact_me_now==="true"){
                     setTimeout(function () {
                        // const target = document.querySelector('[data-scroll-nav="4"]');
                         const target = document.querySelector('#contact_box_id');
@@ -2946,6 +2985,12 @@ https://ui-themez.smartinnovates.net/items/Gilb/home2.html
 </script>
 
 
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8923240726450274"
+     crossorigin="anonymous"></script>
+
+
+     
 </body>
 
 </html>
