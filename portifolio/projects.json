@@ -196,25 +196,50 @@
     }
 ,
     {
-      "id": "supportRus",
-      "name": "Support R US",
-      "bg_img": "https://www.notifyvisitors.com/pb/wp-content/uploads/2020/11/10-Best-Customer-Service-Tips-To-Provide-Better-Support_banner.jpg",
-      "status": {
+  "id": "supportRus",
+  "name": "Support R US",
+  "bg_img": "https://strouroul.github.io/SupportRUs/images/supportRus_CHATGPT.png",
+    "status": {
         "java": "working",
         "perl": "working",
-        "node.js": "working"
-      },
-      "logo": "https://strouroul.github.io/SupportRUs/images/supportRus_CHATGPT.png",
-      "pic_1": "https://cdn.pixabay.com/photo/2021/06/09/16/20/customer-service-6321042_1280.png",
-      "pic_2": "https://cdn.pixabay.com/photo/2020/11/22/19/29/customer-service-5769020_1280.png",
-      "description": "<p>Support R US connects people and businesses through a unified communication hub that brings together calls, emails, and live chat in one intuitive workspace. Our agents deliver responsive, friendly, and reliable customer care — wherever your customers are.</p>\n<p>Whether it’s a quick call, an urgent email, or real-time chat, Support R US ensures every interaction is smooth, secure, and efficient. Designed for speed and collaboration, our platform empowers support teams to handle multiple channels seamlessly and keep customers happy 24/7.</p>",
-      "description_extended": "<h6 class=\"mb-15 line-height-28\">Experience world-class customer service redefined. Support R US integrates all your communication channels into one streamlined environment — making it easier than ever to stay connected with your customers and team members.</h6>\n<p>Our multi-channel support environment allows teams to manage calls, messages, and emails in real-time — providing consistent service across every touchpoint. Intelligent routing ensures no request goes unanswered, while our clean and modern interface keeps agents focused on what matters most: people.</p>\n<ul class=\"rest list-arrow mt-50\">\n    <li>\n        <span class=\"icon\"><i class=\"fas fa-headset\"></i></span>\n        <h6 class=\"inline fz-18\">24/7 Multi-Channel Support</h6>\n        <p class=\"ml-30\">Seamless handling of calls, chats, and emails from one dashboard.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-comments\"></i></span>\n        <h6 class=\"inline fz-18\">Unified Communication Hub</h6>\n        <p class=\"ml-30\">Integrates messaging and collaboration tools for smooth workflows.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-lock\"></i></span>\n        <h6 class=\"inline fz-18\">Secure & Reliable</h6>\n        <p class=\"ml-30\">Built with privacy, uptime, and end-to-end protection in mind.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-user-check\"></i></span>\n        <h6 class=\"inline fz-18\">Human-Driven Excellence</h6>\n        <p class=\"ml-30\">Empowered agents with real-time tools to deliver personalized care.</p>\n    </li>\n</ul>",
-      "date": "17, July 2025",
-      "categories": "Customer Support, Contact Center, Communication",
-      "client": "Support R US",
-      "website": "<a href=\"https://supportrus.ishopper.info\" target=\"_blank\">Support R US</a>",
-      "url": "https://supportrus.ishopper.info"
-    }
+        "node.js": "working",
+        "html": "working",
+        "css": "working",
+        "javascript": "working",
+        "jquery": "working",
+        "bootstrap": "working",
+        "webrtc": "working",
+        "ai": "working",
+        "chatgpt": "working",
+        "automation": "working",
+        "asterisk": "working",
+        "freepbx": "working",
+        "sip": "working",
+        "voip": "working",
+        "chat": "working",
+        "email": "working",
+        "websocket": "working",
+        "api": "working",
+        "json": "working",
+        "mysql": "working",
+        "linux": "working",
+        "ubuntu": "working",
+        "docker": "working",
+        "nginx": "working",
+        "git": "working",
+        "github": "working"
+    },
+  "logo": "https://strouroul.github.io/SupportRUs/images/supportRus_CHATGPT.png",
+  "pic_1": "https://cdn.pixabay.com/photo/2021/06/09/16/20/customer-service-6321042_1280.png",
+  "pic_2": "https://cdn.pixabay.com/photo/2020/11/22/19/29/customer-service-5769020_1280.png",
+  "description": "<p>Support R US is a modern, human and AI-powered customer support platform designed to bring voice, email, live chat, and real-time communication together in one unified environment. We combine intelligent automation with experienced human agents to deliver responsive, personalized, and reliable customer service.</p>\n<p>From inbound and outbound calls to email management, live chat, and browser-based voice communication, Support R US empowers businesses to streamline their customer interactions, improve operational efficiency, and deliver exceptional support around the clock.</p>",
+  "description_extended": "<h6 class=\"mb-15 line-height-28\">Redefining customer service through the power of Human + AI. Support R US brings intelligent automation, professional support agents, and advanced communication technologies together in one seamless platform.</h6>\n<p>Built for businesses of all sizes, Support R US provides a centralized customer service environment that combines cloud-based telephony, email management, live chat, AI-assisted communication, and real-time collaboration. Our platform enables support teams to manage multiple communication channels efficiently while maintaining a consistent and personalized customer experience.</p>\n<p>With intelligent call routing, browser-based WebRTC technology, automated workflows, and scalable communication infrastructure, Support R US helps businesses reduce operational complexity, improve response times, and focus on what matters most — their customers.</p>\n<ul class=\"rest list-arrow mt-50\">\n    <li>\n        <span class=\"icon\"><i class=\"fas fa-headset\"></i></span>\n        <h6 class=\"inline fz-18\">24/7 Multi-Channel Customer Support</h6>\n        <p class=\"ml-30\">Handle inbound and outbound calls, emails, live chats, and customer inquiries through a centralized support environment.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-robot\"></i></span>\n        <h6 class=\"inline fz-18\">Human + AI Intelligence</h6>\n        <p class=\"ml-30\">Combine AI-powered automation, intelligent assistance, and experienced human agents to deliver faster and more personalized customer service.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-comments\"></i></span>\n        <h6 class=\"inline fz-18\">Unified Communication Hub</h6>\n        <p class=\"ml-30\">Bring voice, email, live chat, messaging, and team collaboration together in one integrated workspace.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-phone-alt\"></i></span>\n        <h6 class=\"inline fz-18\">WebRTC & Browser-Based Telephony</h6>\n        <p class=\"ml-30\">Enable real-time voice communication directly from the browser, allowing agents to work remotely without requiring traditional desktop softphones.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-route\"></i></span>\n        <h6 class=\"inline fz-18\">Intelligent Call Routing</h6>\n        <p class=\"ml-30\">Route customer interactions to the appropriate agents and departments using automated call flows, IVR menus, and intelligent routing rules.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-envelope-open-text\"></i></span>\n        <h6 class=\"inline fz-18\">Email & Ticket Management</h6>\n        <p class=\"ml-30\">Organize, track, and manage customer inquiries through centralized email and ticketing workflows for efficient follow-ups and resolution.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-lock\"></i></span>\n        <h6 class=\"inline fz-18\">Security, Privacy & Reliability</h6>\n        <p class=\"ml-30\">Designed with secure communication, data privacy, access control, and reliable infrastructure in mind.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-user-check\"></i></span>\n        <h6 class=\"inline fz-18\">Human-Driven Service Excellence</h6>\n        <p class=\"ml-30\">Empower professional support agents with intelligent tools and real-time information to deliver efficient, empathetic, and personalized customer care.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-globe\"></i></span>\n        <h6 class=\"inline fz-18\">Remote & Multilingual Support</h6>\n        <p class=\"ml-30\">Support distributed teams and multilingual customer interactions, enabling businesses to serve customers across different regions and time zones.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-chart-line\"></i></span>\n        <h6 class=\"inline fz-18\">Monitoring & Performance Analytics</h6>\n        <p class=\"ml-30\">Gain visibility into communication activity, agent performance, and operational workflows to continuously improve service quality.</p>\n    </li>\n    <li class=\"mt-20\">\n        <span class=\"icon\"><i class=\"fas fa-cogs\"></i></span>\n        <h6 class=\"inline fz-18\">Automation & Scalable Infrastructure</h6>\n        <p class=\"ml-30\">Built on a flexible and scalable architecture that supports automated workflows, business integrations, and growing customer support requirements.</p>\n    </li>\n</ul>",
+  "date": "17, July 2025",
+  "categories": "Customer Support, Contact Center, AI, WebRTC, VoIP, Live Chat, Email, Communication, Automation",
+  "client": "Support R US",
+  "website": "<a href=\"https://supportrus.ishopper.info\" target=\"_blank\">Support R US</a>",
+  "url": "https://supportrus.ishopper.info"
+}
 
   ]
 }

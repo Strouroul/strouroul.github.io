@@ -8,16 +8,24 @@
     <script src="./home/js/jquery-3.6.0.min.js"></script>
 
 
-    <!-- Metas -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="keywords" content="HTML5 Template Haytham ">
-    <meta name="description" content="Haytham - Multi-Purpose HTML5 Template">
-    <meta name="author" content="">
+  <!-- Metas -->
 
-    <!-- Title  -->
-    <title>Haytham Meiz</title>
+<!--#set var="page_title" value="Project Details | Haytham Meiz Innovation Hub" -->
+
+<!--#set var="twitter_title" value="Project Details | Haytham Meiz Innovation Hub" -->
+
+<!--#set var="page_description" value="Explore project details from Haytham Meiz's portfolio, featuring scalable digital platforms, SaaS applications, communication systems, ride-sharing technology, media streaming solutions and customer support innovations." -->
+
+<!--#set var="page_keywords" value="project details, Haytham Meiz projects, digital platform projects, SaaS applications, communication systems, ride sharing technology, media streaming solutions, customer support platforms, software development projects, platform engineering, innovation hub, technology portfolio, scalable software solutions, iShopper projects" -->
+
+<!--#set var="page_url" value="https://www.ishopper.info/portifolio/project-details.html" -->
+
+<!--#include virtual="/codersRus/parts/meta_tags.html" -->
+
+<title>Project Details | Haytham Meiz Innovation Hub</title>
+
+
+ 
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="https://strouroul.github.io/crypto_exchange/img/favicon.png">
@@ -531,7 +539,153 @@
     let lang_icons={
         "java":'<img src="https://img.icons8.com/?size=80&id=FBycNmdwUQz1&format=png" style="width:35px;height:35px;" alt="" data-toggle="tooltip" data-html="true" title="Java, JSP">',
         "perl":'<i class="iconify" data-icon="skill-icons:perl" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Perl" ></i>',
-        "node.js": '<img src="https://img.icons8.com/?size=48&id=54087&format=png" alt="" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true"  title="Node.js">'
+        "node.js": '<img src="https://img.icons8.com/?size=48&id=54087&format=png" alt="" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true"  title="Node.js">',
+
+
+/*
+            // Frontend
+    "html": '<i class="iconify" data-icon="skill-icons:html" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="HTML5"></i>',
+    "css": '<i class="iconify" data-icon="skill-icons:css" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="CSS3"></i>',
+    "javascript": '<i class="iconify" data-icon="skill-icons:javascript" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="JavaScript"></i>',
+    "typescript": '<i class="iconify" data-icon="skill-icons:typescript" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="TypeScript"></i>',
+    "jquery": '<i class="iconify" data-icon="skill-icons:jquery" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="jQuery"></i>',
+    "bootstrap": '<i class="iconify" data-icon="skill-icons:bootstrap" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Bootstrap"></i>',
+    "react": '<i class="iconify" data-icon="skill-icons:react-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="React"></i>',
+    "vue": '<i class="iconify" data-icon="skill-icons:vuejs-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Vue.js"></i>',
+    "angular": '<i class="iconify" data-icon="skill-icons:angular-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Angular"></i>',
+    "sass": '<i class="iconify" data-icon="skill-icons:sass" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Sass"></i>',
+    "tailwind": '<i class="iconify" data-icon="skill-icons:tailwindcss-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Tailwind CSS"></i>',
+
+    // Backend
+    "python": '<i class="iconify" data-icon="skill-icons:python" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Python"></i>',
+    "php": '<i class="iconify" data-icon="skill-icons:php-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="PHP"></i>',
+    "c": '<i class="iconify" data-icon="skill-icons:c" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="C"></i>',
+    "cpp": '<i class="iconify" data-icon="skill-icons:cpp" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="C++"></i>',
+    "csharp": '<i class="iconify" data-icon="skill-icons:cs" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="C#"></i>',
+    "go": '<i class="iconify" data-icon="skill-icons:golang" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Go"></i>',
+    "ruby": '<i class="iconify" data-icon="skill-icons:ruby" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Ruby"></i>',
+    "bash": '<i class="iconify" data-icon="skill-icons:bash-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Bash"></i>',
+    "express": '<i class="iconify" data-icon="skill-icons:expressjs-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Express.js"></i>',
+    "django": '<i class="iconify" data-icon="skill-icons:django" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Django"></i>',
+    "laravel": '<i class="iconify" data-icon="skill-icons:laravel-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Laravel"></i>',
+
+    // Databases
+    "mysql": '<i class="iconify" data-icon="skill-icons:mysql-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="MySQL"></i>',
+    "mariadb": '<i class="iconify" data-icon="logos:mariadb-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="MariaDB"></i>',
+    "postgresql": '<i class="iconify" data-icon="skill-icons:postgresql-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="PostgreSQL"></i>',
+    "mongodb": '<i class="iconify" data-icon="skill-icons:mongodb" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="MongoDB"></i>',
+    "redis": '<i class="iconify" data-icon="skill-icons:redis-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Redis"></i>',
+    "sqlite": '<i class="iconify" data-icon="skill-icons:sqlite" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="SQLite"></i>',
+
+    // Infrastructure & DevOps
+    "linux": '<i class="iconify" data-icon="skill-icons:linux-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Linux"></i>',
+    "ubuntu": '<i class="iconify" data-icon="skill-icons:ubuntu-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Ubuntu"></i>',
+    "debian": '<i class="iconify" data-icon="logos:debian" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Debian"></i>',
+    "docker": '<i class="iconify" data-icon="skill-icons:docker" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Docker"></i>',
+    "kubernetes": '<i class="iconify" data-icon="skill-icons:kubernetes" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Kubernetes"></i>',
+    "nginx": '<i class="iconify" data-icon="skill-icons:nginx" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Nginx"></i>',
+    "apache": '<i class="iconify" data-icon="skill-icons:apache" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Apache"></i>',
+    "git": '<i class="iconify" data-icon="skill-icons:git" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Git"></i>',
+    "github": '<i class="iconify" data-icon="skill-icons:github-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="GitHub"></i>',
+    "ansible": '<i class="iconify" data-icon="skill-icons:ansible" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Ansible"></i>',
+    "terraform": '<i class="iconify" data-icon="skill-icons:terraform-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Terraform"></i>',
+    "grafana": '<i class="iconify" data-icon="logos:grafana" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Grafana"></i>',
+    "prometheus": '<i class="iconify" data-icon="logos:prometheus" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Prometheus"></i>',
+
+    // VoIP & Communications
+    "webrtc": '<i class="iconify" data-icon="logos:webrtc" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="WebRTC"></i>',
+    "asterisk": '<i class="iconify" data-icon="simple-icons:asterisk" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Asterisk"></i>',
+    "freepbx": '<i class="iconify" data-icon="mdi:phone-voip" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="FreePBX"></i>',
+    "sip": '<i class="iconify" data-icon="mdi:phone-network" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="SIP"></i>',
+    "voip": '<i class="iconify" data-icon="mdi:phone-voip" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="VoIP"></i>',
+    "chat": '<i class="iconify" data-icon="mdi:chat-processing" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Live Chat"></i>',
+    "email": '<i class="iconify" data-icon="mdi:email-fast" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Email"></i>',
+
+    // AI & Automation
+    "ai": '<i class="iconify" data-icon="mdi:robot-excited" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Artificial Intelligence"></i>',
+    "chatgpt": '<i class="iconify" data-icon="logos:openai-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="ChatGPT"></i>',
+    "automation": '<i class="iconify" data-icon="mdi:robot-industrial" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Automation"></i>',
+    "api": '<i class="iconify" data-icon="mdi:api" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="API"></i>',
+    "json": '<i class="iconify" data-icon="skill-icons:json" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="JSON"></i>',
+    "xml": '<i class="iconify" data-icon="mdi:xml" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="XML"></i>',
+    "websocket": '<i class="iconify" data-icon="mdi:connection" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="WebSocket"></i>'
+*/
+   
+   
+
+
+    // Frontend
+    "html": '<i class="iconify" data-icon="logos:html-5" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="HTML5"></i>',
+    "css": '<i class="iconify" data-icon="logos:css-3" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="CSS3"></i>',
+    "javascript": '<i class="iconify" data-icon="logos:javascript" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="JavaScript"></i>',
+    "typescript": '<i class="iconify" data-icon="logos:typescript-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="TypeScript"></i>',
+    "jquery": '<i class="iconify" data-icon="logos:jquery" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="jQuery"></i>',
+    "bootstrap": '<i class="iconify" data-icon="logos:bootstrap" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Bootstrap"></i>',
+    "react": '<i class="iconify" data-icon="logos:react" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="React"></i>',
+    "vue": '<i class="iconify" data-icon="logos:vue" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Vue.js"></i>',
+    "angular": '<i class="iconify" data-icon="logos:angular-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Angular"></i>',
+    "sass": '<i class="iconify" data-icon="logos:sass" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Sass"></i>',
+    "tailwind": '<i class="iconify" data-icon="logos:tailwindcss-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Tailwind CSS"></i>',
+
+    // Backend
+    "python": '<i class="iconify" data-icon="logos:python" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Python"></i>',
+    "php": '<i class="iconify" data-icon="logos:php" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="PHP"></i>',
+    "c": '<i class="iconify" data-icon="logos:c" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="C"></i>',
+    "cpp": '<i class="iconify" data-icon="logos:c-plusplus" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="C++"></i>',
+    "csharp": '<i class="iconify" data-icon="logos:c-sharp" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="C#"></i>',
+    "go": '<i class="iconify" data-icon="logos:go" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Go"></i>',
+    "ruby": '<i class="iconify" data-icon="logos:ruby" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Ruby"></i>',
+    "bash": '<i class="iconify" data-icon="logos:bash-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Bash"></i>',
+    "express": '<i class="iconify" data-icon="skill-icons:expressjs-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Express.js"></i>',
+    "django": '<i class="iconify" data-icon="skill-icons:django" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Django"></i>',
+    "laravel": '<i class="iconify" data-icon="logos:laravel" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Laravel"></i>',
+
+    // Databases
+    "mysql": '<i class="iconify" data-icon="logos:mysql" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="MySQL"></i>',
+    "mariadb": '<i class="iconify" data-icon="logos:mariadb-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="MariaDB"></i>',
+    "postgresql": '<i class="iconify" data-icon="logos:postgresql" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="PostgreSQL"></i>',
+    "mongodb": '<i class="iconify" data-icon="logos:mongodb-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="MongoDB"></i>',
+    "redis": '<i class="iconify" data-icon="logos:redis" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Redis"></i>',
+    "sqlite": '<i class="iconify" data-icon="logos:sqlite" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="SQLite"></i>',
+
+    // Infrastructure & DevOps
+    "linux": '<i class="iconify" data-icon="logos:linux-tux" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Linux"></i>',
+    "ubuntu": '<i class="iconify" data-icon="logos:ubuntu" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Ubuntu"></i>',
+    "debian": '<i class="iconify" data-icon="logos:debian" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Debian"></i>',
+    "docker": '<i class="iconify" data-icon="logos:docker-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Docker"></i>',
+    "kubernetes": '<i class="iconify" data-icon="logos:kubernetes" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Kubernetes"></i>',
+    "nginx": '<i class="iconify" data-icon="logos:nginx" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Nginx"></i>',
+    "apache": '<i class="iconify" data-icon="logos:apache" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Apache"></i>',
+    "git": '<i class="iconify" data-icon="logos:git-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Git"></i>',
+    "github": '<i class="iconify" data-icon="skill-icons:github-dark" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="GitHub"></i>',
+    "ansible": '<i class="iconify" data-icon="skill-icons:ansible" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Ansible"></i>',
+    "terraform": '<i class="iconify" data-icon="logos:terraform-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Terraform"></i>',
+    "grafana": '<i class="iconify" data-icon="logos:grafana" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Grafana"></i>',
+    "prometheus": '<i class="iconify" data-icon="logos:prometheus" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Prometheus"></i>',
+
+    // VoIP & Communications
+    "webrtc": '<i class="iconify" data-icon="mdi:video-wireless" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="WebRTC"></i>',
+    "asterisk": '<i class="fas fa-asterisk" style="font-size:35px;color:#f58220;" data-toggle="tooltip" data-html="true" title="Asterisk"></i>',
+    "freepbx": '<i class="iconify" data-icon="mdi:phone-voip" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="FreePBX"></i>',
+    "sip": '<i class="iconify" data-icon="mdi:phone" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="SIP"></i>',
+    "voip": '<i class="iconify" data-icon="mdi:phone-voip" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="VoIP"></i>',
+    "chat": '<i class="iconify" data-icon="mdi:chat-processing" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Live Chat"></i>',
+    "email": '<i class="iconify" data-icon="mdi:email-fast" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Email"></i>',
+
+    // AI & Automation
+    "ai": '<i class="iconify" data-icon="mdi:robot-excited" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Artificial Intelligence"></i>',
+    "chatgpt": '<i class="iconify" data-icon="logos:openai-icon" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="ChatGPT"></i>',
+    "automation": '<i class="iconify" data-icon="mdi:robot-industrial" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="Automation"></i>',
+    "api": '<i class="iconify" data-icon="mdi:api" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="API"></i>',
+    "json": '<i class="iconify" data-icon="mdi:code-json" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="JSON"></i>',
+    "xml": '<i class="iconify" data-icon="mdi:xml" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="XML"></i>',
+    "websocket": '<i class="iconify" data-icon="mdi:connection" style="width:35px;height:35px;" data-toggle="tooltip" data-html="true" title="WebSocket"></i>'
+
+
+
+
+
+   
     }
 
 
