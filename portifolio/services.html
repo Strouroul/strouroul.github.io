@@ -1498,6 +1498,53 @@
 <script src="./home/js/scripts.js"></script>
 
 
+
+
+
+
+
+
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+<!--  <script src="/LAYOUT/call_center/js/vanilla-toast.js"></script>-->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+
+<script>
+    //THIS HAS TO BE BEFORE THE HELPDESK JS so it can adjust the domain !!
+
+    let this_HELPDESK_TEAM='SupportRus';
+
+
+
+</script>
+
+<!--
+<script src="https://helpdesk.ishopper.info/assets/chat/chat-no-jquery.min.js"></script>
+<script>
+    (function() {
+        new ZammadChat({
+            title: '<strong>Chat </strong> with us',
+            fontSize: '12px',
+            chatId: 1,
+            show: false
+        });
+    })();
+</script>
+
+-->
+
+
+
+<button class="open-zammad-chat" style="display: none;visibility: hidden;">Open HelpDesk</button>
+<script src="https://helpdesk.ishopper.info/assets/chat/chat-no-jquery.min.js"></script>
+<!--<script src="https://www.ishopper.info/SupportRUs/helpdesk.js"></script>-->
+
+<!--<script src="https://www.ishopper.info/SupportRUs/strouroul_github.js"></script> -->
+<script src="/SupportRUs/helpdesk.js"></script>
+
+
+
 </body>
 
 </html>
