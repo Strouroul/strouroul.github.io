@@ -93,10 +93,10 @@ function get_helpdesk_schedule_text() {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 let helpDesk_SYSTEM_CONFIG = {
-    title: '<strong>Chat </strong> with an expert !',
+    title: '<strong>Chat </strong> with an expert from github!',
     background: '#3290a8',
     fontSize: '12px',
-    chatId: 3,
+    chatId: 2,
     show: true,
     //host:'https://helpdesk.ishopper.info/ws',
     host: 'wss://helpdesk.ishopper.info/ws',

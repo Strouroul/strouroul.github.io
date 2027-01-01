@@ -698,7 +698,7 @@ function start_helpDesk_HOOK(){
             cssUrl:'https://helpdesk.ishopper.info/assets/chat/chat.css'
         };
         helpDesk_params=temp_ORIG_PARAM;
-        helpDesk_params.chatId=this_site_helpdesk_channel.id||1;
+        helpDesk_params.chatId=this_site_helpdesk_channel.id||2;
          helpDesk_params.show=true;
    // (function() {
         try{
@@ -1046,7 +1046,7 @@ function load_main_after_load_helpdesk_vars(){
 
     refresh_www_other_vars();
 
-     load_helpdesk_vars('https://www.ishopper.info/SupportRUs/helpdesk_vars.js')
+     load_helpdesk_vars('/SupportRUs/helpdesk_vars.js')
     .then(() => {console.log('helpdesk_vars loaded successfully');
 
          load_main_after_load_helpdesk_vars();
